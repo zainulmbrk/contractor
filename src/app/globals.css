@@ -1,26 +1,69 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* --- DESIGN THEME --- */
+@theme {
+  /* 1. Font Inter */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* 2. Brand Colors */
+  --color-primary: #0F4471;        
+  --color-primary-dark: #083358;   
+  --color-accent: #FC3C3C;        
+  --color-accent-hover: #E02A2A;  
+
+  /* 3. Surface & Background Colors */
+  --color-background: #F6F6F6;     
+  --color-surface: #FFFFFF;       
+
+  /* 4. Text Colors */
+  --color-text-main: #083358;      
+  --color-text-body: #2D3748;     
+  --color-text-muted: #64748B;   
+
+  /* 5. Status / Semantic Colors */
+  --color-success: #10B981;        
+  --color-warning: #F59E0B;       
+  --color-error: #EF4444;        
+
+    /* 6. Breakpoint */
+  --breakpoint-xs: 320px;
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* Base style untuk body */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  background-color: var(--color-background);
+  color: var(--color-text-body);
+}
+
+.project-swiper-container .swiper-pagination {
+  position: absolute !important;
+  bottom: 28px !important;
+  right: 32px !important;  
+  left: auto !important;
+  width: auto !important;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  z-index: 20;
+}
+
+.project-swiper-container .swiper-pagination-bullet {
+  width: 8px;
+  height: 8px;
+  margin: 0 !important;
+  background-color: #CBD5E1;
+  opacity: 1;
+  transition: all 0.3s ease;
+}
+
+.project-swiper-container .swiper-pagination-bullet-active {
+  background-color: #FC3C3C !important;
+  width: 20px;
+  border-radius: 999px;
 }
