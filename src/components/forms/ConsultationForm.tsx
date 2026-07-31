@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { motion, AnimatePresence } from "framer-motion";
@@ -19,27 +20,26 @@ const serviceOptions = [
 ];
 
 interface ConsultationFormProps {
-  /** Send data mode: 'whatsapp' direct to WA, or 'api' to backend/email */
   submitMode?: "whatsapp" | "api";
-  /** WA Admin if submitMode === 'whatsapp' (without +) */
   waNumber?: string;
-  /** Custom callback if want handle success submit */
   onSuccess?: (data: ConsultationFormValues) => void;
-  /** ClassName for styling wrapper */
   className?: string;
 }
 
-export default function ConsultationForm({
+function FormContent({
   submitMode = "whatsapp",
   waNumber = "081212929511",
   onSuccess,
   className = "",
 }: ConsultationFormProps) {
   const [isSuccess, setIsSuccess] = useState(false);
+  const searchParams = useSearchParams();
+  const serviceParam = searchParams.get("service");
 
   const {
     register,
     handleSubmit,
+    setValue,
     reset,
     formState: { errors, isSubmitting },
   } = useForm<ConsultationFormValues>({
@@ -54,28 +54,62 @@ export default function ConsultationForm({
     },
   });
 
+  // Efek Otomatis Mengisi Form dari Query URL ?service=
+  useEffect(() => {
+    if (!serviceParam) return;
+
+    const paramLower = serviceParam.toLowerCase();
+    let matchedValue = "";
+
+    if (paramLower.includes("rumah") || paramLower.includes("konstruksi")) {
+      matchedValue = "bangun-baru";
+    } else if (
+      paramLower.includes("renovasi") ||
+      paramLower.includes("perbaikan")
+    ) {
+      matchedValue = "renovasi";
+    } else if (paramLower.includes("rab") || paramLower.includes("desain")) {
+      matchedValue = "desain-rab";
+    } else if (
+      paramLower.includes("komersial") ||
+      paramLower.includes("ruko")
+    ) {
+      matchedValue = "komersial";
+    }
+
+    if (matchedValue) {
+      setValue("serviceType", matchedValue, { shouldValidate: true });
+    }
+
+    setValue(
+      "message",
+      `Halo, saya ingin berkonsultasi mengenai layanan: ${serviceParam}.`,
+      { shouldValidate: true },
+    );
+  }, [serviceParam, setValue]);
+
   const onSubmit = async (data: ConsultationFormValues) => {
+    const selectedServiceLabel =
+      serviceOptions.find((opt) => opt.value === data.serviceType)?.label ||
+      data.serviceType;
+
     if (submitMode === "whatsapp") {
       const messageText =
         `*Konsultasi Baru - Karya Abadi Bangunan*\n\n` +
         `*Nama:* ${data.fullName}\n` +
         `*No. HP/WA:* ${data.phone}\n` +
         `*Email:* ${data.email}\n` +
-        `*Jenis Layanan:* ${data.serviceType}\n` +
+        `*Jenis Layanan:* ${selectedServiceLabel}\n` +
         `*Estimasi Budget:* ${data.budget || "-"}\n\n` +
         `*Detail Proyek:*\n${data.message}`;
 
       const encodedMessage = encodeURIComponent(messageText);
       window.open(`https://wa.me/${waNumber}?text=${encodedMessage}`, "_blank");
     } else {
-      // option if send via API/Backend
       await new Promise((resolve) => setTimeout(resolve, 1200));
     }
 
-    if (onSuccess) {
-      onSuccess(data);
-    }
-
+    if (onSuccess) onSuccess(data);
     setIsSuccess(true);
     reset();
   };
@@ -165,7 +199,6 @@ export default function ConsultationForm({
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {/* Email */}
               <div className="flex flex-col gap-2">
                 <label className="text-sm font-semibold text-gray-700">
                   Email <span className="text-red-500">*</span>
@@ -238,7 +271,7 @@ export default function ConsultationForm({
               <textarea
                 {...register("message")}
                 rows={4}
-                placeholder="Jelaskan secara singkat rencana proyek Anda (lokasi, ukuran tanah/bangunan, kebutuhan ruang, dll)..."
+                placeholder="Jelaskan secara singkat rencana proyek Anda..."
                 className={`w-full px-4 py-3 rounded-lg border text-sm transition-all outline-none ${
                   errors.message
                     ? "border-red-500 bg-red-50 focus:ring-2 focus:ring-red-200"
@@ -274,5 +307,20 @@ export default function ConsultationForm({
         )}
       </AnimatePresence>
     </div>
+  );
+}
+
+// Dibungkus Suspense agar Next.js App Router tidak merender error useSearchParams
+export default function ConsultationForm(props: ConsultationFormProps) {
+  return (
+    <Suspense
+      fallback={
+        <div className="p-8 bg-white rounded-2xl border text-center text-sm">
+          Memuat Formulir...
+        </div>
+      }
+    >
+      <FormContent {...props} />
+    </Suspense>
   );
 }

@@ -6,7 +6,10 @@ import Button from "../ui/Button";
 
 const Hero = () => {
   return (
-    <section className="relative flex flex-col bg-[url('/assets/images/Hero-bg2.jpg')] bg-cover bg-center w-full items-center justify-center h-[768px]">
+    <section
+      className="relative flex flex-col bg-cover bg-center w-full items-center justify-center h-[768px]"
+      style={{ backgroundImage: "url('/assets/images/Hero-bg2.jpg')" }}
+    >
       <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/50 to-transparent" />
 
       <div className="flex flex-col gap-16 max-w-7xl mx-auto px-5 w-full">

@@ -88,7 +88,9 @@ export default function ServiceComponent() {
                   </ul>
 
                   <div className="pt-4">
-                    <Link href="/kontak">
+                    <Link
+                      href={`/contact?service=${encodeURIComponent(service.title)}`}
+                    >
                       <Button variant="outline" className="group">
                         <span>Konsultasi Layanan Ini</span>
                         <FaArrowRight className="text-xs group-hover:translate-x-1 transition-transform duration-200" />
