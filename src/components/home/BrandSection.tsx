@@ -8,9 +8,9 @@ const BrandSection = () => {
   return (
     <section className="bg-background py-12 border-y border-gray-200/50 w-full">
       <div className="max-w-7xl mx-auto px-5">
-        <p className="text-center text-xs md:text-sm font-semibold text-gray-400 tracking-wider uppercase mb-8">
-          Didukung oleh Penyedia Material & Partner Terpercaya
-        </p>
+        <h2 className="text-center text-xl font-bold text-gray-400 tracking-wider uppercase mb-8">
+          Klien Kami
+        </h2>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-8 items-center justify-items-center">
           {brandData.map((brand, idx) => (
