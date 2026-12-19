@@ -1,14 +1,16 @@
 import { notFound } from "next/navigation";
 import PortfolioDetail from "@/components/portfolio/PortfolioDetail";
-import { getProjectBySlug } from "@/lib/data/PortfolioData";
+import { getProjectBySlug } from "@/lib/cms";
+
+export const dynamic = "force-dynamic";
 
 interface PageProps {
   params: Promise<{ id: string }>;
 }
 
 export async function generateMetadata({ params }: PageProps) {
-  const resolvedParams = await params;
-  const project = getProjectBySlug(resolvedParams.id);
+  const { id } = await params;
+  const project = await getProjectBySlug(id);
 
   if (!project)
     return { title: "Proyek Tidak Ditemukan | Karya Abadi Bangunan" };
@@ -20,16 +22,13 @@ export async function generateMetadata({ params }: PageProps) {
 }
 
 export default async function ProjectDetailPage({ params }: PageProps) {
-  const resolvedParams = await params;
-
-  // resolvedParams.id (slug)
-  const project = getProjectBySlug(resolvedParams.id);
+  const { id } = await params;
+  const project = await getProjectBySlug(id);
 
   if (!project) {
     notFound();
   }
 
-  //mapping
   const formattedProject = {
     ...project,
     id: String(project.id),

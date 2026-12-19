@@ -1,10 +1,14 @@
 import PortfolioComponent from "@/components/portfolio/Portfolio";
 import FadeIn from "@/components/ui/FadeIn";
+import { getProjects } from "@/lib/cms";
 
-const Portfolio = () => {
+export const dynamic = "force-dynamic";
+
+const Portfolio = async () => {
+  const projects = await getProjects();
   return (
     <FadeIn direction="up" className="w-full">
-      <PortfolioComponent />;
+      <PortfolioComponent projects={projects} />
     </FadeIn>
   );
 };

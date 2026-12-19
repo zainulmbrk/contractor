@@ -16,16 +16,19 @@ import {
   portfolioCategoriesData,
 } from "@/lib/data/PortfolioData";
 import CtaSection from "../ui/CtaSection";
+import type { PortfolioProjectDetail } from "@/lib/data/types";
 
-export default function PortfolioComponent() {
+export default function PortfolioComponent({
+  projects,
+}: {
+  projects: PortfolioProjectDetail[];
+}) {
   const [activeTab, setActiveTab] = useState("all");
 
   const filteredProjects =
     activeTab === "all"
-      ? portfolioProjectsData
-      : portfolioProjectsData.filter(
-          (project) => project.category === activeTab,
-        );
+      ? projects
+      : projects.filter((project) => project.category === activeTab);
 
   return (
     <main className="w-full bg-surface min-h-screen">

@@ -73,7 +73,7 @@ export interface FaqItem {
 
 // --- PORTFOLIO PAGE TYPES ---
 export interface PortfolioProject {
-  id: number;
+  id: number | string;
   slug: string;
   title: string;
   category: string;
