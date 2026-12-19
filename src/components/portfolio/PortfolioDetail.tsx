@@ -10,6 +10,8 @@ import {
   FaWhatsapp,
 } from "react-icons/fa";
 import Button from "@/components/ui/Button";
+import { getSiteSettings } from "@/lib/cms";
+import { buildWaLink } from "@/lib/whatsapp";
 
 // Type definition for data
 export interface ProjectData {
@@ -33,7 +35,10 @@ interface PortfolioDetailProps {
   project: ProjectData;
 }
 
-export default function PortfolioDetail({ project }: PortfolioDetailProps) {
+export default async function PortfolioDetail({
+  project,
+}: PortfolioDetailProps) {
+  const settings = await getSiteSettings();
   return (
     <main className="w-full bg-slate-50 min-h-screen pb-20">
       {/* 1. HERO BANNER WITH BACK BUTTON */}
@@ -208,9 +213,10 @@ export default function PortfolioDetail({ project }: PortfolioDetailProps) {
                 teknis kami. Gratis estimasi RAB awal!
               </p>
               <Link
-                href={`https://wa.me/6281234567890?text=Halo%20Karya Abadi Bangunan,%20saya%20tertarik%20dengan%20konsep%20proyek%20${encodeURIComponent(
-                  project.title,
-                )}`}
+                href={buildWaLink(
+                  settings.whatsapp,
+                  `Halo ${settings.companyName}, saya tertarik dengan konsep proyek ${project.title}`,
+                )}
                 target="_blank"
                 className="block pt-2"
               >

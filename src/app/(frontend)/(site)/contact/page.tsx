@@ -1,6 +1,9 @@
 import { Metadata } from "next";
 import ContactComponent from "@/components/contact/Contact";
 import FadeIn from "@/components/ui/FadeIn";
+import { getSiteSettings } from "@/lib/cms";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Hubungi Kami | Karya Abadi Bangunan - Jasa Kontraktor & Renovasi",
@@ -14,10 +17,11 @@ export const metadata: Metadata = {
   },
 };
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const settings = await getSiteSettings();
   return (
     <FadeIn direction="up" className="w-full">
-      <ContactComponent />
+      <ContactComponent settings={settings} />
     </FadeIn>
   );
 }

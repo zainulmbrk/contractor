@@ -4,10 +4,16 @@ import { useState } from "react";
 import { FaMapMarkerAlt, FaClock, FaChevronDown } from "react-icons/fa";
 import SectionHeader from "../ui/SectionHeader";
 import ConsultationForm from "../forms/ConsultationForm";
-import { contactInfoData, faqsData } from "@/lib/data/ContactData";
+import { getContactInfo, faqsData } from "@/lib/data/ContactData";
+import type { SiteSettings } from "@/lib/cms";
 
-export default function ContactComponent() {
+export default function ContactComponent({
+  settings,
+}: {
+  settings: SiteSettings;
+}) {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const contactInfoData = getContactInfo(settings);
 
   const toggleFaq = (index: number) => {
     setOpenFaq(openFaq === index ? null : index);
@@ -63,7 +69,10 @@ export default function ContactComponent() {
       <section className="mb-16">
         <div className="max-w-7xl mx-auto px-5 grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-7">
-            <ConsultationForm submitMode="whatsapp" waNumber="6281234567890" />
+            <ConsultationForm
+              submitMode="whatsapp"
+              waNumber={settings.whatsapp}
+            />
           </div>
 
           <div className="lg:col-span-5 space-y-6 flex flex-col">
@@ -95,24 +104,12 @@ export default function ContactComponent() {
                 kerja berikut:
               </p>
               <div className="pt-2 text-xs space-y-1.5 border-t border-slate-800">
-                <div className="flex justify-between">
-                  <span className="text-gray-400">Senin - Jumat:</span>
-                  <span className="font-semibold text-white">
-                    08:00 - 17:00 WIB
-                  </span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-400">Sabtu:</span>
-                  <span className="font-semibold text-white">
-                    08:00 - 15:00 WIB
-                  </span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-400">Minggu & Hari Libur:</span>
-                  <span className="font-semibold text-accent">
-                    Tutup (Janji Temu)
-                  </span>
-                </div>
+                {settings.hours.map((h, i) => (
+                  <div key={i} className="flex justify-between">
+                    <span className="text-gray-400">{h.label}:</span>
+                    <span className="font-semibold text-white">{h.value}</span>
+                  </div>
+                ))}
               </div>
             </div>
           </div>

@@ -5,35 +5,37 @@ import {
   FaWhatsapp,
 } from "react-icons/fa";
 import { ContactInfoItem, FaqItem } from "./types";
+import type { SiteSettings } from "@/lib/cms";
+import { buildWaLink } from "@/lib/whatsapp";
 
-export const contactInfoData: ContactInfoItem[] = [
+export const getContactInfo = (s: SiteSettings): ContactInfoItem[] => [
   {
     icon: FaPhoneAlt,
     title: "Telepon / Kantor",
-    value: "+62 812-3456-7890",
-    href: "tel:+6281234567890",
-    desc: "Senin - Sabtu, 08.00 - 17.00 WIB",
+    value: s.phone,
+    href: `tel:${s.phone.replace(/[^\d+]/g, "")}`,
+    desc: s.hours[0] ? `${s.hours[0].label}, ${s.hours[0].value}` : "",
   },
   {
     icon: FaWhatsapp,
     title: "WhatsApp Respon Cepat",
-    value: "+62 812-3456-7890",
-    href: "https://wa.me/6281234567890?text=Halo%20Karya Abadi Bangunan,%20saya%20ingin%20konsultasi%20proyek",
+    value: s.phone,
+    href: buildWaLink(s.whatsapp, `Halo ${s.companyName}, saya ingin konsultasi proyek`),
     desc: "Layanan konsultasi cepat via Chat",
   },
   {
     icon: FaEnvelope,
     title: "Email Penawaran & RAB",
-    value: "halo@Karya Abadi Bangunan.id",
-    href: "mailto:halo@Karya Abadi Bangunan.id",
+    value: s.email,
+    href: `mailto:${s.email}`,
     desc: "Kirimkan dokumen/gambar kerja Anda",
   },
   {
     icon: FaMapMarkerAlt,
     title: "Alamat Kantor Utama",
-    value: "Jl. Boulevard Barat No. 88, BSD City",
+    value: s.address,
     href: "https://maps.google.com",
-    desc: "Tangerang Selatan, Banten 15331",
+    desc: s.addressDetail,
   },
 ];
 
