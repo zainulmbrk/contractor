@@ -12,7 +12,7 @@ const categoryLabels: Record<string, string> = {
   komersial: "Komersial",
 };
 
-type MediaDoc = { url?: string | null } | string | null | undefined;
+export type MediaDoc = { url?: string | null } | string | null | undefined;
 
 type ProjectDoc = {
   id: string;
@@ -32,7 +32,7 @@ type ProjectDoc = {
   features?: { text: string }[] | null;
 };
 
-function mediaUrl(m: MediaDoc): string {
+export function mediaUrl(m: MediaDoc): string {
   if (m && typeof m === "object" && m.url) return m.url.split("?")[0];
   return "";
 }

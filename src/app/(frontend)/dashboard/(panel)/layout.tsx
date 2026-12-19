@@ -33,11 +33,9 @@ export default async function PanelLayout({
           <Link href="/dashboard/settings" className={linkClass}>
             <FaCog /> Pengaturan Situs
           </Link>
-          <span
-            className={`${linkClass} opacity-40 cursor-not-allowed hover:bg-transparent`}
-          >
-            <FaBuilding /> Proyek (segera)
-          </span>
+          <Link href="/dashboard/projects" className={linkClass}>
+            <FaBuilding /> Proyek
+          </Link>
         </nav>
 
         <div className="md:mt-auto flex md:flex-col gap-2">
