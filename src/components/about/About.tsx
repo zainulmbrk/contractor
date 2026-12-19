@@ -4,13 +4,6 @@ import SectionHeader from "../ui/SectionHeader";
 import { statsData, valuesData, storyChecklist } from "@/lib/data/AboutData";
 import CtaSection from "../ui/CtaSection";
 
-export const metadata = {
-  title:
-    "Tentang Kami | Karya Abadi Bangunan - Kontraktor & Renovasi Terpercaya",
-  description:
-    "Mengenal lebih dekat Karya Abadi Bangunan, penyedia jasa konstruksi, pembangunan rumah baru, dan renovasi dengan standar profesional dan transparan.",
-};
-
 export default function AboutPage() {
   return (
     <main className="w-full bg-surface">

@@ -78,7 +78,9 @@ const Navbar = () => {
             );
           })}
 
-          <Button variant="primary">Hubungi Kami</Button>
+          <Link href="/contact">
+            <Button variant="primary">Hubungi Kami</Button>
+          </Link>
         </div>
 
         {/* Hamburger / Close Button (Mobile) */}
@@ -148,9 +150,15 @@ const Navbar = () => {
             })}
 
             <div className="pt-2">
-              <Button variant="primary" className="w-full justify-center">
-                Hubungi Kami
-              </Button>
+              <Link
+                href="/contact"
+                onClick={() => setIsOpen(false)}
+                className="block"
+              >
+                <Button variant="primary" className="w-full justify-center">
+                  Hubungi Kami
+                </Button>
+              </Link>
             </div>
           </div>
         </div>

@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { SlBadge } from "react-icons/sl";
 import Button from "../ui/Button";
+import Link from "next/link";
 
 const Hero = () => {
   return (
@@ -63,22 +64,26 @@ const Hero = () => {
           className="flex lg:gap-16 gap-4 z-50 w-fit"
         >
           <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-            <Button
-              size="lg"
-              variant="secondary"
-              className="text-white hover:bg-accent-hover"
-            >
-              Minta Penawaran
-            </Button>
+            <Link href="/contact">
+              <Button
+                size="lg"
+                variant="secondary"
+                className="text-white hover:bg-accent-hover"
+              >
+                Minta Penawaran
+              </Button>
+            </Link>
           </motion.div>
           <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-            <Button
-              size="lg"
-              variant="primary"
-              className="text-white hover:bg-primary-hover"
-            >
-              Lihat Portofolio
-            </Button>
+            <Link href="/portfolio">
+              <Button
+                size="lg"
+                variant="primary"
+                className="text-white hover:bg-primary-hover"
+              >
+                Lihat Portofolio
+              </Button>
+            </Link>
           </motion.div>
         </motion.div>
 

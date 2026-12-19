@@ -6,13 +6,6 @@ import SectionHeader from "../ui/SectionHeader";
 import { detailedServicesData } from "@/lib/data/ServicesData";
 import CtaSection from "../ui/CtaSection";
 
-export const metadata = {
-  title:
-    "Layanan Kami | Karya Abadi Bangunan - Kontraktor & Renovasi Terpercaya",
-  description:
-    "Jasa pengerjaan konstruksi rumah baru, renovasi total, desain arsitektur 3D, hingga interior custom dengan estimasi biaya transparan.",
-};
-
 export default function ServiceComponent() {
   return (
     <main className="w-full bg-surface">
