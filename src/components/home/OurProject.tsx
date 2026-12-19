@@ -7,10 +7,10 @@ import SectionHeader from "../ui/SectionHeader";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
-import { portfolioProjectsData } from "@/lib/data/PortfolioData";
+import type { PortfolioProjectDetail } from "@/lib/data/types";
 import Card from "../ui/Card";
 
-const OurProject = () => {
+const OurProject = ({ projects }: { projects: PortfolioProjectDetail[] }) => {
   return (
     <section className="bg-primary-dark w-full py-16">
       <div className="max-w-4xl mx-auto px-5 flex flex-col items-center">
@@ -39,7 +39,7 @@ const OurProject = () => {
             loop={true}
             className="w-full"
           >
-            {portfolioProjectsData.map((item) => (
+            {projects.map((item) => (
               <SwiperSlide key={item.id}>
                 <Card
                   title={item.title}
