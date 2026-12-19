@@ -79,3 +79,53 @@ export async function getProjectBySlug(slug: string) {
   });
   return docs[0] ? toProject(docs[0] as unknown as ProjectDoc) : undefined;
 }
+
+export type SiteSettings = {
+  companyName: string;
+  whatsapp: string;
+  phone: string;
+  email: string;
+  address: string;
+  addressDetail: string;
+  hours: { label: string; value: string }[];
+  socials: { instagram: string; facebook: string; youtube: string; linkedin: string };
+};
+
+const defaultSettings: SiteSettings = {
+  companyName: "Karya Abadi Bangunan",
+  whatsapp: "6281234567890",
+  phone: "+62 812-3456-7890",
+  email: "karyaabadibangunan@gmail.com",
+  address: "Jl. Boulevard Barat No. 88, BSD City",
+  addressDetail: "Tangerang Selatan, Banten 15331",
+  hours: [
+    { label: "Senin - Sabtu", value: "08.00 - 17.00 WIB" },
+    { label: "Minggu", value: "Libur (Respon WA Tetap Buka)" },
+  ],
+  socials: { instagram: "", facebook: "", youtube: "", linkedin: "" },
+};
+
+export async function getSiteSettings(): Promise<SiteSettings> {
+  const payload = await getPayload({ config });
+  const raw = (await payload.findGlobal({
+    slug: "site-settings" as never,
+  })) as unknown as Partial<SiteSettings> | null;
+
+  const hours = (raw?.hours ?? []).map((h) => ({ label: h.label, value: h.value }));
+
+  return {
+    companyName: raw?.companyName || defaultSettings.companyName,
+    whatsapp: raw?.whatsapp || defaultSettings.whatsapp,
+    phone: raw?.phone || defaultSettings.phone,
+    email: raw?.email || defaultSettings.email,
+    address: raw?.address || defaultSettings.address,
+    addressDetail: raw?.addressDetail || defaultSettings.addressDetail,
+    hours: hours.length ? hours : defaultSettings.hours,
+    socials: {
+      instagram: raw?.socials?.instagram || "",
+      facebook: raw?.socials?.facebook || "",
+      youtube: raw?.socials?.youtube || "",
+      linkedin: raw?.socials?.linkedin || "",
+    },
+  };
+}
