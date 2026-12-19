@@ -1,6 +1,6 @@
 import { getPayload } from "payload";
 import config from "@payload-config";
-import type { PortfolioProjectDetail } from "@/lib/data/types";
+import type { PortfolioProjectDetail, Testimonial } from "@/lib/data/types";
 
 // Sementara, sampai payload-types.ts bisa di-generate (supaya TypeScript tidak protes)
 const PROJECTS = "projects" as never;
@@ -128,4 +128,51 @@ export async function getSiteSettings(): Promise<SiteSettings> {
       linkedin: raw?.socials?.linkedin || "",
     },
   };
+}
+// ---------- Testimoni ----------
+const TESTIMONIALS = "testimonials" as never;
+
+type TestimonialDoc = {
+  id: string;
+  name: string;
+  role: string;
+  project: string;
+  location: string;
+  rating: number;
+  comment: string;
+  avatar?: MediaDoc;
+};
+
+function toTestimonial(d: TestimonialDoc): Testimonial {
+  return {
+    id: d.id,
+    name: d.name,
+    role: d.role,
+    project: d.project,
+    location: d.location,
+    avatar: mediaUrl(d.avatar),
+    rating: d.rating,
+    comment: d.comment,
+  };
+}
+
+export async function getTestimonials(): Promise<Testimonial[]> {
+  const payload = await getPayload({ config });
+  const { docs } = await payload.find({
+    collection: TESTIMONIALS,
+    depth: 1,
+    limit: 100,
+    sort: "createdAt",
+  });
+  return (docs as unknown as TestimonialDoc[]).map(toTestimonial);
+}
+
+export async function getTestimonialById(id: string) {
+  const payload = await getPayload({ config });
+  try {
+    const doc = await payload.findByID({ collection: TESTIMONIALS, id, depth: 1 });
+    return toTestimonial(doc as unknown as TestimonialDoc);
+  } catch {
+    return undefined;
+  }
 }

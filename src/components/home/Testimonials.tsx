@@ -1,9 +1,12 @@
 import Image from "next/image";
 import { FaStar, FaQuoteLeft } from "react-icons/fa";
 import SectionHeader from "../ui/SectionHeader";
-import { testimonialsData } from "@/lib/data/HomeData";
+import { getTestimonials } from "@/lib/cms";
 
-const Testimonials = () => {
+const Testimonials = async () => {
+  const testimonialsData = await getTestimonials();
+  if (testimonialsData.length === 0) return null;
+
   return (
     <section className="bg-primary-dark py-16 w-full">
       <div className="max-w-7xl mx-auto px-5 w-full">

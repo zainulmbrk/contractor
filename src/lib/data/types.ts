@@ -33,7 +33,7 @@ export interface Service {
 }
 
 export interface Testimonial {
-  id: number;
+  id: number | string;
   name: string;
   role: string;
   project: string;
