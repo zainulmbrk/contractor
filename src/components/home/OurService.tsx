@@ -2,14 +2,15 @@
 
 import { motion } from "framer-motion";
 import SectionHeader from "../ui/SectionHeader";
-import { detailedServicesData } from "@/lib/data/ServicesData";
+import type { ServiceItem } from "@/lib/data/types";
+import { getServiceIcon } from "@/lib/icons";
 
-const OurService = () => {
+const OurService = ({ services }: { services: ServiceItem[] }) => {
+  if (services.length === 0) return null;
+
   return (
-    // Outer section: mepet 100% layar
     <section className="w-full bg-slate-50 py-16">
       <div className="max-w-7xl mx-auto px-5 w-full">
-        {/* Headline */}
         <SectionHeader
           badge="Our Service"
           title="Layanan Kami"
@@ -17,10 +18,9 @@ const OurService = () => {
           className="mb-12 md:mb-16"
         />
 
-        {/* Grid 3 Kolom */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6 w-full items-stretch">
-          {detailedServicesData.map((service, idx) => {
-            const Icon = service.icon;
+          {services.map((service, idx) => {
+            const Icon = getServiceIcon(service.icon);
 
             return (
               <motion.div

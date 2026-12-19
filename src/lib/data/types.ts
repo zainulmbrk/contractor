@@ -109,3 +109,15 @@ export interface DetailedService {
   imageUrl: string;
   features: string[];
 }
+// --- SERVICES (dari database) ---
+export interface ServiceItem {
+  id: string;
+  slug: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  icon: string;
+  order: number;
+  imageUrl: string;
+  features: string[];
+}

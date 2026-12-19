@@ -6,19 +6,19 @@ import BrandSection from "@/components/home/BrandSection";
 import Testimonials from "@/components/home/Testimonials";
 import CtaBanner from "@/components/home/CtaBanner";
 import FadeIn from "@/components/ui/FadeIn";
-import { getProjects } from "@/lib/cms";
+import { getProjects, getServices } from "@/lib/cms";
 
 export const dynamic = "force-dynamic";
 
 export default async function Home() {
-  const projects = await getProjects();
+  const [projects, services] = await Promise.all([getProjects(), getServices()]);
 
   return (
     <main className="w-full min-h-screen bg-slate-50 overflow-x-hidden">
       <Hero />
       <BrandSection />
       <FadeIn direction="up" className="w-full">
-        <OurService />
+        <OurService services={services} />
       </FadeIn>
       <FadeIn direction="up" className="w-full">
         <OurProject projects={projects} />

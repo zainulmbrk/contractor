@@ -3,7 +3,13 @@ import { headers } from "next/headers";
 import Link from "next/link";
 import { getPayload } from "payload";
 import config from "@payload-config";
-import { FaHome, FaCog, FaBuilding, FaQuoteLeft } from "react-icons/fa";
+import {
+  FaHome,
+  FaCog,
+  FaBuilding,
+  FaQuoteLeft,
+  FaTools,
+} from "react-icons/fa";
 import LogoutButton from "./LogoutButton";
 
 export const dynamic = "force-dynamic";
@@ -38,6 +44,9 @@ export default async function PanelLayout({
           </Link>
           <Link href="/dashboard/testimonials" className={linkClass}>
             <FaQuoteLeft /> Testimoni
+          </Link>
+          <Link href="/dashboard/services" className={linkClass}>
+            <FaTools /> Layanan
           </Link>
         </nav>
 

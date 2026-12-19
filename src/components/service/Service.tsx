@@ -3,10 +3,13 @@ import Link from "next/link";
 import { FaCheckCircle, FaArrowRight } from "react-icons/fa";
 import Button from "@/components/ui/Button";
 import SectionHeader from "../ui/SectionHeader";
-import { detailedServicesData } from "@/lib/data/ServicesData";
 import CtaSection from "../ui/CtaSection";
+import { getServices } from "@/lib/cms";
+import { getServiceIcon } from "@/lib/icons";
 
-export default function ServiceComponent() {
+export default async function ServiceComponent() {
+  const services = await getServices();
+
   return (
     <main className="w-full bg-surface">
       {/* 1. HERO BANNER */}
@@ -23,28 +26,30 @@ export default function ServiceComponent() {
       {/* 2. SERVICES LIST SECTION */}
       <section className="py-16">
         <div className="max-w-7xl mx-auto px-5 space-y-16 md:space-y-24">
-          {detailedServicesData.map((service, index) => {
+          {services.map((service, index) => {
             const isEven = index % 2 === 0;
-            const Icon = service.icon;
+            const Icon = getServiceIcon(service.icon);
 
             return (
               <div
                 key={service.id}
-                id={service.id}
+                id={service.slug}
                 className={`flex flex-col lg:flex-row gap-10 lg:gap-16 items-center ${
                   isEven ? "" : "lg:flex-row-reverse"
                 }`}
               >
                 {/* IMAGE CONTAINER */}
                 <div className="w-full lg:w-1/2">
-                  <div className="relative h-72 sm:h-96 w-full rounded-2xl overflow-hidden shadow-md border border-gray-100 group">
-                    <Image
-                      src={service.imageUrl}
-                      alt={service.title}
-                      fill
-                      className="object-cover group-hover:scale-105 transition-transform duration-500"
-                      sizes="(max-width: 1024px) 100vw, 50vw"
-                    />
+                  <div className="relative h-72 sm:h-96 w-full rounded-2xl overflow-hidden shadow-md border border-gray-100 group bg-gray-200">
+                    {service.imageUrl && (
+                      <Image
+                        src={service.imageUrl}
+                        alt={service.title}
+                        fill
+                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                        sizes="(max-width: 1024px) 100vw, 50vw"
+                      />
+                    )}
                     <div className="absolute inset-0 bg-gradient-to-r from-black/30 via-black/40 to-transparent" />
 
                     <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-xs p-3 rounded-xl text-accent text-2xl shadow-md">
@@ -94,6 +99,10 @@ export default function ServiceComponent() {
               </div>
             );
           })}
+
+          {services.length === 0 && (
+            <p className="text-center text-text-muted">Belum ada layanan.</p>
+          )}
         </div>
       </section>
 
