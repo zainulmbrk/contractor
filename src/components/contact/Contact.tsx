@@ -1,23 +1,21 @@
 "use client";
 
-import { useState } from "react";
-import { FaMapMarkerAlt, FaClock, FaChevronDown } from "react-icons/fa";
+import { FaMapMarkerAlt, FaClock } from "react-icons/fa";
 import SectionHeader from "../ui/SectionHeader";
 import ConsultationForm from "../forms/ConsultationForm";
-import { getContactInfo, faqsData } from "@/lib/data/ContactData";
+import FaqSection from "../ui/FaqSection";
+import { getContactInfo } from "@/lib/data/ContactData";
+import type { FaqItem } from "@/lib/data/types";
 import type { SiteSettings } from "@/lib/cms";
 
 export default function ContactComponent({
   settings,
+  faqs,
 }: {
   settings: SiteSettings;
+  faqs: FaqItem[];
 }) {
-  const [openFaq, setOpenFaq] = useState<number | null>(null);
   const contactInfoData = getContactInfo(settings);
-
-  const toggleFaq = (index: number) => {
-    setOpenFaq(openFaq === index ? null : index);
-  };
 
   return (
     <main className="w-full bg-slate-50 min-h-screen">
@@ -69,10 +67,7 @@ export default function ContactComponent({
       <section className="mb-16">
         <div className="max-w-7xl mx-auto px-5 grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-7">
-            <ConsultationForm
-              submitMode="whatsapp"
-              waNumber={settings.whatsapp}
-            />
+            <ConsultationForm submitMode="whatsapp" waNumber={settings.whatsapp} />
           </div>
 
           <div className="lg:col-span-5 space-y-6 flex flex-col">
@@ -116,42 +111,8 @@ export default function ContactComponent({
         </div>
       </section>
 
-      {/* 4. FAQ ACCORDION */}
-      <section className="py-12 md:py-20 bg-white border-t border-gray-100">
-        <div className="max-w-4xl mx-auto px-5">
-          <SectionHeader
-            badge="Pertanyaan Populer"
-            title="Sering Ditanyakan (FAQ)"
-            className="mb-12"
-          />
-
-          <div className="space-y-4">
-            {faqsData.map((faq, idx) => (
-              <div
-                key={idx}
-                className="border border-gray-200 rounded-xl overflow-hidden transition-all duration-200"
-              >
-                <button
-                  onClick={() => toggleFaq(idx)}
-                  className="w-full p-5 text-left font-bold text-primary-dark bg-slate-50/50 hover:bg-slate-100/80 flex items-center justify-between gap-4 cursor-pointer text-sm md:text-base"
-                >
-                  <span>{faq.q}</span>
-                  <FaChevronDown
-                    className={`text-accent shrink-0 transition-transform duration-300 ${
-                      openFaq === idx ? "rotate-180" : ""
-                    }`}
-                  />
-                </button>
-                {openFaq === idx && (
-                  <div className="p-5 bg-white text-text-body text-xs md:text-sm leading-relaxed border-t border-gray-100">
-                    {faq.a}
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* 4. FAQ */}
+      <FaqSection faqs={faqs} />
     </main>
   );
 }

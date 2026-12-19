@@ -9,6 +9,7 @@ import {
   FaBuilding,
   FaQuoteLeft,
   FaTools,
+  FaQuestionCircle,
 } from "react-icons/fa";
 import LogoutButton from "./LogoutButton";
 
@@ -47,6 +48,9 @@ export default async function PanelLayout({
           </Link>
           <Link href="/dashboard/services" className={linkClass}>
             <FaTools /> Layanan
+          </Link>
+          <Link href="/dashboard/faqs" className={linkClass}>
+            <FaQuestionCircle /> FAQ
           </Link>
         </nav>
 

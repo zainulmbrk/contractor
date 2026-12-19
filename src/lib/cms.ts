@@ -1,6 +1,6 @@
 import { getPayload } from "payload";
 import config from "@payload-config";
-import type { PortfolioProjectDetail, Testimonial, ServiceItem } from "@/lib/data/types";
+import type { PortfolioProjectDetail, Testimonial, ServiceItem, FaqItem } from "@/lib/data/types";
 
 // Sementara, sampai payload-types.ts bisa di-generate (supaya TypeScript tidak protes)
 const PROJECTS = "projects" as never;
@@ -222,6 +222,43 @@ export async function getServiceById(id: string) {
   try {
     const doc = await payload.findByID({ collection: SERVICES, id, depth: 1 });
     return toService(doc as unknown as ServiceDoc);
+  } catch {
+    return undefined;
+  }
+}
+
+// ---------- FAQ ----------
+const FAQS = "faqs" as never;
+
+type FaqDoc = {
+  id: string;
+  question: string;
+  answer: string;
+  order?: number | null;
+};
+
+export type FaqEntry = FaqItem & { id: string; order: number };
+
+function toFaq(d: FaqDoc): FaqEntry {
+  return { id: d.id, q: d.question, a: d.answer, order: d.order ?? 0 };
+}
+
+export async function getFaqs(): Promise<FaqEntry[]> {
+  const payload = await getPayload({ config });
+  const { docs } = await payload.find({
+    collection: FAQS,
+    depth: 0,
+    limit: 100,
+    sort: "order",
+  });
+  return (docs as unknown as FaqDoc[]).map(toFaq);
+}
+
+export async function getFaqById(id: string) {
+  const payload = await getPayload({ config });
+  try {
+    const doc = await payload.findByID({ collection: FAQS, id, depth: 0 });
+    return toFaq(doc as unknown as FaqDoc);
   } catch {
     return undefined;
   }

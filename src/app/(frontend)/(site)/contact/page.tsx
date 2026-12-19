@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import ContactComponent from "@/components/contact/Contact";
 import FadeIn from "@/components/ui/FadeIn";
-import { getSiteSettings } from "@/lib/cms";
+import { getSiteSettings, getFaqs } from "@/lib/cms";
 
 export const dynamic = "force-dynamic";
 
@@ -18,10 +18,10 @@ export const metadata: Metadata = {
 };
 
 export default async function ContactPage() {
-  const settings = await getSiteSettings();
+  const [settings, faqs] = await Promise.all([getSiteSettings(), getFaqs()]);
   return (
     <FadeIn direction="up" className="w-full">
-      <ContactComponent settings={settings} />
+      <ContactComponent settings={settings} faqs={faqs} />
     </FadeIn>
   );
 }

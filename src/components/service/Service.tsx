@@ -4,11 +4,12 @@ import { FaCheckCircle, FaArrowRight } from "react-icons/fa";
 import Button from "@/components/ui/Button";
 import SectionHeader from "../ui/SectionHeader";
 import CtaSection from "../ui/CtaSection";
-import { getServices } from "@/lib/cms";
+import { getServices, getFaqs } from "@/lib/cms";
+import FaqSection from "../ui/FaqSection";
 import { getServiceIcon } from "@/lib/icons";
 
 export default async function ServiceComponent() {
-  const services = await getServices();
+  const [services, faqs] = await Promise.all([getServices(), getFaqs()]);
 
   return (
     <main className="w-full bg-surface">
@@ -105,6 +106,8 @@ export default async function ServiceComponent() {
           )}
         </div>
       </section>
+
+      <FaqSection faqs={faqs} className="bg-slate-50" />
 
       {/* 3. CTA BOTTOM */}
       <CtaSection
