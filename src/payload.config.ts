@@ -12,6 +12,7 @@ import { Testimonials } from "./collections/Testimonials";
 import { Services } from "./collections/Services";
 import { Faqs } from "./collections/Faqs";
 import { SiteSettings } from "./globals/SiteSettings";
+import { vercelBlobStorage } from "@payloadcms/storage-vercel-blob";
 
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
@@ -34,5 +35,12 @@ export default buildConfig({
     url: process.env.DATABASE_URL || "",
   }),
   sharp,
-  plugins: [],
+  plugins: [
+  vercelBlobStorage({
+    enabled: Boolean(process.env.BLOB_READ_WRITE_TOKEN),
+    collections: { media: true },
+    token: process.env.BLOB_READ_WRITE_TOKEN || "",
+    clientUploads: true,
+  }),
+],
 });
